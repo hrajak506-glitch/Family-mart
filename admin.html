@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Mart admin panel</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+body{background:var(--card)}
+.topbar a{text-decoration:underline}
+main.wrap{padding-block:18px 40px}
+.note{background:var(--offer);border-radius:10px;padding:10px 14px;font-weight:600}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-block:16px}
+.stats div,.panel{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+.stats b{display:block;font-size:26px;color:var(--green)}
+.layout{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:16px;align-items:start}
+.panel{display:flex;flex-direction:column;gap:10px}
+section.panel{padding-top:16px}
+.panel .head{margin:0}
+.panel label{display:flex;flex-direction:column;gap:3px;font-weight:600;min-width:0}
+.panel input,.panel select{width:100%;min-width:0;font:inherit;padding:8px 10px;border:1px solid #9aa597;border-radius:10px;background:var(--white)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.preview{display:flex;align-items:center;gap:12px}
+.thumb{width:60px;height:60px;font-size:32px}
+#error{color:var(--red);font-weight:700}
+.item{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .info{flex:1;min-width:150px}
+.item small{display:block;color:var(--muted)}
+.item button{border:1px solid var(--line);border-radius:8px;padding:6px 14px;font-weight:700}
+.item .danger{color:var(--red)}
+.item .sure{background:var(--red);color:var(--white)}
+@media(max-width:800px){.layout{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.thumb{height:60px;font-size:32px}.topbar .wrap{justify-content:space-between}.topbar a{display:block}}
+.login{max-width:360px;margin:40px auto}
+#loginError{color:var(--red);font-weight:700}
+.orders{margin-top:16px}
+.orders select{width:auto}
+#logout{color:var(--white);font-weight:700;margin-left:14px}
+@media(max-width:700px){.topbar .wrap span.tools:last-child{display:flex}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="wrap"><strong>FAMILY MART: Admin Panel</strong><span class="tools"><a href="index.html">← View shop</a><button id="logout" hidden>Log out</button></span></div></div>
+<main class="wrap">
+<p style="background:#fee182;color:#132a12;text-align:center;font-weight:700;padding:6px 16px">Preview admin password: admin1234</p>
+  <form id="login" class="panel login" hidden>
+    <h2>Admin login</h2>
+    <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+    <p id="loginError" role="alert"></p>
+    <button class="add">Log in</button>
+  </form>
+  <div id="dashboard" hidden>
+  <div class="stats">
+    <div><b id="sTotal">0</b>Products</div>
+    <div><b id="sLow">0</b>Low stock (1-4)</div>
+    <div><b id="sOut">0</b>Out of stock</div>
+  </div>
+
+  <div class="layout">
+    <form id="form" class="panel" novalidate>
+      <h2 id="formTitle">Add new product</h2>
+      <label>Product name<input id="name" maxlength="60"></label>
+      <label>Brand<input id="brand" maxlength="40"></label>
+      <label>Unit (e.g. 1 kg)<input id="unit" maxlength="20"></label>
+      <div class="two">
+        <label>MRP (₹)<input id="mrp" type="number" min="1" step="1"></label>
+        <label>Selling price (₹)<input id="price" type="number" min="1" step="1"></label>
+      </div>
+      <div class="two">
+        <label>Stock<input id="stock" type="number" min="0" step="1" value="10"></label>
+        <label>Category<select id="cat"></select></label>
+      </div>
+      <label>Home page section
+        <select id="section">
+          <option value="">None (shows in search and category)</option>
+          <option value="popular">Popular Products</option>
+          <option value="best">Best Selling</option>
+          <option value="fruits">Fruits &amp; Vegetables</option>
+          <option value="essentials">Daily Essentials</option>
+          <option value="household">Household Products</option>
+        </select>
+      </label>
+      <label>Photo (optional)<input id="photo" type="file" accept="image/*"></label>
+      <div class="preview"><span id="preview"></span><button type="button" class="link" id="noPhoto">Remove photo</button></div>
+      <p id="error" role="alert"></p>
+      <button class="add" id="saveBtn">Add product</button>
+      <button type="button" class="link" id="cancel" hidden>Cancel</button>
+    </form>
+
+    <section class="panel">
+      <div class="head"><h2>All products</h2></div>
+      <input id="filter" type="search" placeholder="Search by name or brand..." aria-label="Search products">
+      <div id="list"></div>
+    </section>
+  </div>
+  <section class="panel orders">
+    <div class="head"><h2>Orders</h2><button class="link" id="refresh">Refresh</button></div>
+    <p><small>Keep this page open to hear a sound for new orders. Click anywhere once to switch the sound on.</small></p>
+    <div id="orders"></div>
+  </section>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="images.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>

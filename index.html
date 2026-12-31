@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Mart grocery store</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p style="background:#fee182;color:#132a12;text-align:center;font-weight:700;padding:6px 16px">Demo version: use made-up details. Data stays in this browser.</p>
+<div class="topbar"><div class="wrap"><span><i class="ic ic-megaphone" aria-hidden="true"></i> Free Home Delivery on Orders Above ₹499</span><span><i class="ic ic-tag" aria-hidden="true"></i> Shop Smart, Live Better</span></div></div>
+
+<header><div class="wrap">
+  <a class="logo" href="#home" data-go="home">
+    <svg viewBox="0 0 48 48" fill="none" stroke="#105122" stroke-width="3.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h7l6 23h21l6-18H13"/><circle cx="19" cy="42" r="2.5"/><circle cx="35" cy="42" r="2.5"/><path d="M24 17C23 7 30 3 40 4c0 9-6 14-16 13Z" fill="#2e8b35" stroke="none"/></svg>
+    <span>FAMILY <b>MART</b><small>Grocery Store</small></span>
+  </a>
+  <form class="searchbox" id="searchForm" role="search">
+    <div class="search">
+      <i class="ic ic-search" aria-hidden="true"></i>
+      <input id="search" type="search" placeholder="Search products, brands, categories..." aria-label="Search products" autocomplete="off" role="combobox" aria-controls="suggest" aria-expanded="false">
+      <button type="button" id="clear" aria-label="Clear search" hidden>✕</button>
+      <button id="go">Search</button>
+    </div>
+    <ul id="suggest" role="listbox" aria-label="Suggestions" hidden></ul>
+  </form>
+  <div class="actions">
+    <button id="locBtn" hidden aria-label="Delivery location"><i class="ic ic-pin" aria-hidden="true"></i> <span class="loc-text"><small>Deliver to</small><span id="locLabel">Select location</span></span></button>
+    <button id="accountBtn" aria-label="Account"><span id="accountIcon"><i class="ic ic-user" aria-hidden="true"></i></span> <span class="label" id="accountLabel">Login</span></button>
+    <button id="wishBtn" class="badge-btn" aria-label="Wishlist"><i class="ic ic-heart" aria-hidden="true"></i> <span class="label">Wishlist</span><span class="badge" id="wishCount">0</span></button>
+    <button id="cartBtn" class="badge-btn" aria-label="Cart"><i class="ic ic-cart" aria-hidden="true"></i> <span class="cart-text"><span class="label">My Cart</span><span id="cartSum"></span></span><span class="badge" id="count">0</span></button>
+  </div>
+</div></header>
+
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <button id="menuBtn" aria-expanded="false" aria-controls="navLinks"><i class="ic ic-menu" aria-hidden="true"></i> Menu</button>
+  <div id="navLinks">
+    <a href="#home" data-go="home" class="active">Home</a>
+    <div class="drop">
+      <button id="catBtn" aria-haspopup="true" aria-expanded="false" aria-controls="menu">Categories ▾</button>
+      <div class="menu" id="menu" hidden></div>
+    </div>
+    <a href="#popular" data-go="all">Products</a>
+    <a href="#offers" data-go="offers-banner">Offers</a>
+    <a href="#about" data-go="about">About Us</a>
+    <a href="#contact" data-go="contact">Contact</a>
+  </div>
+</div></nav>
+
+<main id="home">
+  <div class="hero" id="hero" aria-roledescription="carousel" aria-label="Offers slider">
+    <div id="slides" aria-hidden="true"></div>
+    <div class="wrap hero-text" id="heroText">
+      <h1><b id="h1a">Daily Essentials,</b><span id="h1b">Best Prices</span></h1>
+      <p id="sub">Fresh groceries at your doorstep</p>
+      <button class="btn" id="heroBtn">Shop Now →</button>
+    </div>
+    <button class="arrow prev" id="prevSlide" aria-label="Previous slide">‹</button>
+    <button class="arrow next" id="nextSlide" aria-label="Next slide">›</button>
+    <div class="dots"><span id="dots"></span><button id="slidePause"></button></div>
+  </div>
+
+  <div class="wrap">
+    <section id="categories">
+      <div class="head"><h2>Shop by Category</h2>
+        <div class="tools">
+          <button class="round" id="catPause"></button>
+          <button class="link" id="allCats" aria-expanded="false">View All Categories →</button>
+        </div>
+      </div>
+      <div class="cats" id="cats"></div>
+    </section>
+
+    <section id="popular">
+      <div class="head"><h2 id="title" tabindex="-1">Popular Products</h2><button class="link" data-go="all">View All Products →</button></div>
+      <div class="products" id="products"></div>
+      <div id="empty" hidden><p id="emptyText">No products found</p><button class="btn" data-go="home">Back to Home</button></div>
+    </section>
+
+    <section class="home-only" id="best">
+      <div class="head"><h2>Best Selling Products</h2></div>
+      <div class="products" id="bestList" data-section="best"></div>
+    </section>
+
+    <section class="offer home-only" id="offers">
+      <img data-img="offer-badge" alt="Up to 50% off">
+      <div><h2>Special Offers &amp; Daily Deals</h2><p>Save more on your monthly shopping</p></div>
+      <button class="btn" data-go="offers">Grab Offer →</button>
+      <img data-img="offer-basket" alt="">
+    </section>
+
+    <section class="home-only" id="fruits">
+      <div class="head"><h2>Fruits &amp; Vegetables</h2><div class="tools"><button class="link" data-cat="fruits">All Fruits →</button><button class="link" data-cat="vegetables">All Vegetables →</button></div></div>
+      <div class="products" id="fruitList" data-section="fruits"></div>
+    </section>
+
+    <section class="home-only" id="essentials">
+      <div class="head"><h2>Daily Essentials</h2><button class="link" data-cat="dairy">All Dairy →</button></div>
+      <div class="products" id="essentialList" data-section="essentials"></div>
+    </section>
+
+    <section class="home-only" id="home-care">
+      <div class="head"><h2>Household Products</h2><button class="link" data-cat="household">View All →</button></div>
+      <div class="products" id="householdList" data-section="household"></div>
+    </section>
+
+    <section class="features" id="about" aria-label="About Family Mart">
+      <div><b><i class="ic ic-truck" aria-hidden="true"></i> Fast Delivery</b><br>Get your order quickly</div>
+      <div><b><i class="ic ic-shield" aria-hidden="true"></i> Secure Shopping</b><br>Your data is safe</div>
+      <div><b><i class="ic ic-headset" aria-hidden="true"></i> Friendly Support</b><br>We are here to help</div>
+      <div><b><i class="ic ic-smile" aria-hidden="true"></i> Best Quality</b><br>Always fresh &amp; healthy</div>
+    </section>
+  </div>
+  <button type="button" id="cartBar" hidden></button>
+</main>
+
+<footer id="contact"><div class="wrap footer-more">
+  <nav aria-label="Useful links"><h3>Useful Links</h3><div class="cols"><button type="button" data-info="faq">FAQs</button><button type="button" data-info="delivery">Delivery</button><button type="button" data-info="privacy">Privacy</button><button type="button" data-info="terms">Terms</button><button type="button" data-info="security">Security</button><button type="button" data-info="contact">Contact</button></div></nav>
+  <nav aria-label="Categories"><h3>Categories</h3><div class="cols" id="footCats"></div></nav>
+</div><div class="wrap">
+  <div><strong>FAMILY MART</strong>Freshness • Quality • Trust<br><span id="shopAddress">Indra Nagar, Bhel Road, BHEL Area, Khailar, Uttar Pradesh 284120</span><br><a href="https://www.google.com/maps/search/?api=1&amp;query=25.3299864,78.5277077" target="_blank" rel="noopener"><i class="ic ic-pin" aria-hidden="true"></i> See the shop on Google Maps</a></div>
+  <div id="shopPhone"></div>
+</div><div class="copy">© 2026 Family Mart. All rights reserved. · <a href="admin.html" id="adminLink">Admin Login</a></div></footer>
+
+<div id="backdrop" hidden></div>
+<aside id="cart" hidden role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="head"><h2 id="cartTitle">Your Cart</h2><button class="round" id="close" aria-label="Close cart">✕</button></div>
+  <div id="items"></div>
+  <div id="bill">
+    <p><span>Subtotal (MRP)</span><span id="subtotal"></span></p>
+    <p class="save"><span>Discount</span><span id="discount"></span></p>
+    <p><span>Delivery</span><span id="fee"></span></p>
+    <p class="total"><span>Total</span><span id="total"></span></p>
+    <small id="delivery"></small>
+  </div>
+  <button class="add" id="checkout">Checkout</button>
+  <form id="order" novalidate hidden>
+    <label>Name<input id="oName" name="name" autocomplete="name"><em></em></label>
+    <label>Mobile number<input id="oPhone" name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national"><em></em></label>
+    <p id="deliverTo" hidden></p>
+    <label>House no. and street<textarea id="oAddress" name="address" rows="2" autocomplete="street-address"></textarea><em></em></label>
+    <label>PIN code<input id="oPin" name="pin" inputmode="numeric" maxlength="6" autocomplete="postal-code"><em></em></label>
+    <fieldset id="payChoice">
+      <legend>Payment</legend>
+      <label><input type="radio" name="payment" value="COD" checked> Cash on Delivery</label>
+      <label id="upiOption" hidden><input type="radio" name="payment" value="UPI"> Online payment (UPI)</label>
+    </fieldset>
+    <div id="summary"></div>
+    <p id="orderError" role="alert"></p>
+    <button class="add" id="placeBtn">Place Order</button>
+    <small>Your name, number and address are saved by the store to deliver this order.</small>
+  </form>
+  <div id="done" role="status" hidden></div>
+</aside>
+<dialog id="auth" aria-labelledby="authTitle">
+  <div class="head"><h2 id="authTitle">Log in</h2><button class="round" id="authClose" aria-label="Close">✕</button></div>
+  <p id="authNote" role="status"></p>
+  <p id="authError" role="alert"></p>
+  <form data-view="otp" data-action="otp" id="otpForm">
+    <label>Mobile number<input name="phone" type="tel" required inputmode="numeric" pattern="[6-9][0-9]{9}" maxlength="10" autocomplete="tel-national" title="10-digit mobile number"></label>
+    <button class="add">Send OTP</button>
+  </form>
+  <form data-view="code" data-action="code" id="codeForm" hidden>
+    <input name="phone" type="hidden">
+    <label>6-digit OTP from SMS<input name="code" type="text" required inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"></label>
+    <button class="add">Verify and log in</button>
+    <button type="button" class="link" data-show="otp">Change number or send again</button>
+  </form>
+  <div data-view="account" hidden>
+    <div class="profile"><span class="avatar" id="avatar"></span><p id="who"></p></div>
+    <div class="tools">
+      <label class="link photo-pick"><i class="ic ic-camera" aria-hidden="true"></i> Add / change photo<input id="photoInput" type="file" accept="image/*"></label>
+      <button type="button" class="link" id="removePhoto" hidden>Remove photo</button>
+    </div>
+    <nav class="acct-menu" aria-label="My account">
+      <button type="button" data-open="orders"><i class="ic ic-box" aria-hidden="true"></i> My Orders</button>
+      <button type="button" data-open="addresses"><i class="ic ic-pin" aria-hidden="true"></i> Saved Addresses</button>
+      <button type="button" data-open="prescriptions"><i class="ic ic-pill" aria-hidden="true"></i> My Prescriptions</button>
+      <button type="button" data-open="giftcards"><i class="ic ic-gift" aria-hidden="true"></i> E-Gift Cards</button>
+      <button type="button" data-open="faq"><i class="ic ic-help" aria-hidden="true"></i> FAQs</button>
+      <button type="button" data-open="privacy"><i class="ic ic-lock" aria-hidden="true"></i> Account Privacy</button>
+      <button type="button" id="logoutBtn"><i class="ic ic-logout" aria-hidden="true"></i> Log Out</button>
+    </nav>
+    <div class="qr">
+      <strong>Simple way to get groceries at your doorstep</strong>
+      <div id="qrBox"></div>
+      <p id="qrText">Scan the QR code to open Family Mart on your phone.</p>
+    </div>
+  </div>
+  <div data-view="orders" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <div id="myOrders"></div>
+  </div>
+  <div data-view="addresses" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <h3>Default delivery address</h3>
+    <form data-action="profile" id="profileForm">
+      <label>Name<input name="name" required minlength="2" maxlength="60" autocomplete="name"></label>
+      <label>Delivery address<textarea name="address" rows="2" required minlength="10" maxlength="300" autocomplete="street-address"></textarea></label>
+      <label>PIN code<input name="pin" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" autocomplete="postal-code"></label>
+      <button class="add">Save details</button>
+    </form>
+    <div id="addressList"></div>
+    <details>
+    <summary>Add another address</summary>
+    <form data-action="address" id="addressForm">
+      <label>Save as<input name="label" required minlength="2" maxlength="20" placeholder="Home, Work..."></label>
+      <label>Address<textarea name="address" rows="2" required minlength="10" maxlength="300"></textarea></label>
+      <label>PIN code<input name="pin" required inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6"></label>
+      <button class="add">Add address</button>
+    </form>
+    </details>
+  </div>
+  <div data-view="prescriptions" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <p>Prescription upload is not available yet. Family Mart does not sell medicines online.</p>
+  </div>
+  <div data-view="giftcards" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <p>E-Gift Cards are not available yet.</p>
+  </div>
+  <div data-view="faq" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <div data-fill="faq"></div>
+  </div>
+  <div data-view="privacy" hidden>
+    <button type="button" class="link back" data-open="account">← My Account</button>
+    <div data-fill="privacy"></div>
+    <button type="button" class="link danger" id="deleteAccount">Delete my account</button>
+    <div id="deleteConfirm" hidden>
+      <p>This removes your name, number, photo and saved addresses. Past orders stay in the shop's records.</p>
+      <button type="button" class="add" id="deleteYes">Yes, delete my account</button>
+      <button type="button" class="link" id="deleteNo">Keep my account</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="info" aria-labelledby="infoTitle">
+  <div class="head"><h2 id="infoTitle"></h2><button class="round" id="infoClose" aria-label="Close">✕</button></div>
+  <div id="infoBody"></div>
+</dialog>
+<dialog id="loc" aria-labelledby="locTitle">
+  <div class="head"><h2 id="locTitle">Select your location</h2><button class="round" id="locClose" aria-label="Close">✕</button></div>
+  <p id="locHelp"></p>
+  <button type="button" class="add" id="locGps"><i class="ic ic-gps" aria-hidden="true"></i> Use my current location</button>
+  <form id="locForm">
+    <label>Or type your area, landmark or PIN code<input id="locQuery" required minlength="3" maxlength="80" autocomplete="off"></label>
+    <button class="add">Search</button>
+  </form>
+  <p id="locError" role="alert"></p>
+  <div id="locResults"></div>
+  <small id="locCredit">Preview: tap a place in the list. Distances are for demo only.</small>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script src="images.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
